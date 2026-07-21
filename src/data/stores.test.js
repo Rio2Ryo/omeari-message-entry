@@ -2,32 +2,48 @@ import { describe, it, expect } from 'vitest'
 import { getStoreBySlug } from './stores.js'
 
 describe('getStoreBySlug', () => {
-  it('returns the demo store with showcase fields and products', () => {
-    const store = getStoreBySlug('demo')
+  it('returns the shachimonaka store with showcase fields', () => {
+    const store = getStoreBySlug('shachimonaka')
     expect(store).not.toBe(null)
-    expect(store.slug).toBe('demo')
-    expect(store.name).toBeTruthy()
+    expect(store.slug).toBe('shachimonaka')
+    expect(store.name).toBe('元祖 鯱もなか本店')
     expect(store.tagline).toBeTruthy()
     expect(store.intro).toBeTruthy()
-    expect(Array.isArray(store.products)).toBe(true)
-    expect(store.products.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('lists exactly the three official products, in order', () => {
+    const store = getStoreBySlug('shachimonaka')
+    expect(store.products).toHaveLength(3)
+    expect(store.products.map((p) => p.name)).toEqual([
+      '鯱もなかくずバー 夏色8本セット【冷凍便】',
+      '元祖 鯱もなか',
+      '元祖 鯱もなか（シナモン＋通常セット）',
+    ])
     for (const product of store.products) {
-      expect(product.name).toBeTruthy()
       expect(product.description).toBeTruthy()
-      expect(product.image).toMatch(/^\/stores\/demo\//)
-      expect(product.imageAlt).toBeTruthy()
     }
   })
 
-  it('marks the demo store as sample content, not a real business claim', () => {
-    const store = getStoreBySlug('demo')
-    expect(store.isSample).toBe(true)
-    expect(store.sampleNotice).toContain('サンプル')
+  it('keeps product images blank until real photographs are supplied', () => {
+    const store = getStoreBySlug('shachimonaka')
+    for (const product of store.products) {
+      expect(product.image ?? null).toBe(null)
+    }
+  })
+
+  it('is a real store configuration with no sample markers', () => {
+    const store = getStoreBySlug('shachimonaka')
+    expect(store.isSample).toBeUndefined()
+    expect(store.sampleNotice).toBeUndefined()
+  })
+
+  it('no longer registers the fictional demo store', () => {
+    expect(getStoreBySlug('demo')).toBe(null)
   })
 
   it('returns null for unknown slugs (never substitutes another store)', () => {
     expect(getStoreBySlug('no-such-shop')).toBe(null)
-    expect(getStoreBySlug('DEMO')).toBe(null)
+    expect(getStoreBySlug('SHACHIMONAKA')).toBe(null)
   })
 
   it('returns null for missing or blank slugs', () => {

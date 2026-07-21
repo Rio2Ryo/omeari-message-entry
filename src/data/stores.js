@@ -3,34 +3,45 @@
  * `?store=<slug>` query argument — exact match only, unknown slugs return
  * null and the page shows a "not found" notice instead of another store.
  *
- * NOTE: the "demo" store is fictional sample content for layout verification.
- * It is not a real business and makes no real claims; its images are neutral
- * illustration assets under public/stores/demo/.
+ * shachimonaka: 元祖 鯱もなか本店（名古屋）。
+ * Source for names/descriptions: https://shachimonaka.com/ (official site,
+ * checked 2026-07-21). Copy is a concise, faithful summary — no prices, no
+ * added claims. `image` stays null until the shop provides real product
+ * photographs; StoreShowcase renders a reserved blank photo frame meanwhile.
  */
 const STORES = new Map([
   [
-    'demo',
+    'shachimonaka',
     {
-      slug: 'demo',
-      isSample: true,
-      sampleNotice: 'このお店は表示確認用のサンプルです（実在しません）',
-      name: 'サンプル喫茶 デモ堂',
-      tagline: 'レイアウト確認用のあったかい一杯',
+      slug: 'shachimonaka',
+      name: '元祖 鯱もなか本店',
+      tagline: '大正10年（1921年）から続く名古屋銘菓',
       intro:
-        '渋谷のどこにもない、表示テストのための架空の喫茶店です。' +
-        'お店紹介とおすすめ商品がこのように表示されます。',
+        '名古屋城の金鯱をかたどった「鯱もなか」の本店です。' +
+        '香ばしい純もち米の皮と、丁寧に炊き上げたあんの組み合わせを守り続けています。',
       products: [
         {
-          name: 'サンプルブレンド',
-          description: '架空のコーヒーです。商品説明はこの位置に表示されます。',
-          image: '/stores/demo/product-coffee.svg',
-          imageAlt: '湯気の立つコーヒーカップのイラスト（サンプル画像）',
+          // https://shachimonaka.com/products/kuzubar2026
+          name: '鯱もなかくずバー 夏色8本セット【冷凍便】',
+          description:
+            '名古屋城の金鯱をかたどった、彩り豊かな夏の冷菓。' +
+            '凍ったままはシャリッと、とけるにつれてもちもちへと食感が変わります。',
+          image: null,
         },
         {
-          name: 'サンプルパンケーキ',
-          description: '架空のパンケーキです。複数商品のレイアウト確認用。',
-          image: '/stores/demo/product-pancake.svg',
-          imageAlt: 'バターがのった3段パンケーキのイラスト（サンプル画像）',
+          // https://shachimonaka.com/products/shachimonaka
+          name: '元祖 鯱もなか',
+          description:
+            '大正10年（1921年）に生まれた名古屋の銘菓。' +
+            '香ばしい純もち米の皮で、丁寧に炊き上げた粒あんを包みました。',
+          image: null,
+        },
+        {
+          // https://shachimonaka.com/products/cinnamonset
+          name: '元祖 鯱もなか（シナモン＋通常セット）',
+          description:
+            'シナモン5個と通常5個を詰め合わせた10個入りのセットです。',
+          image: null,
         },
       ],
     },
