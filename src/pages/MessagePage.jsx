@@ -2,8 +2,7 @@ import { useState } from 'react'
 import MessageBoard from '../components/MessageBoard.jsx'
 import VisionPreview from '../components/VisionPreview.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
-import PromotionSection from '../components/PromotionSection.jsx'
-import RouteTabs from '../components/RouteTabs.jsx'
+import StoreShowcase from '../components/StoreShowcase.jsx'
 import { MAX_CHARS, countGraphemes, emptyRows } from '../lib/message.js'
 
 const INFO = [
@@ -16,9 +15,10 @@ const INFO = [
 
 /**
  * The one tall manga column shared by both routes. `mode === 'customize'`
- * additionally shows the shop-PR builder section; `/default` never does.
+ * additionally shows the store showcase (or a not-found notice) between the
+ * hero and the message editor; `/default` never shows store content.
  */
-export default function MessagePage({ mode, onNavigate }) {
+export default function MessagePage({ mode, store }) {
   const [rows, setRows] = useState(emptyRows)
   const [consent, setConsent] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
@@ -74,7 +74,7 @@ export default function MessagePage({ mode, onNavigate }) {
         </p>
       </header>
 
-      <RouteTabs mode={mode} onNavigate={onNavigate} />
+      {mode === 'customize' && <StoreShowcase store={store} />}
 
       <main className="layout">
         <section id="editor" className="panel editor-panel" aria-label="メッセージ入力">
@@ -192,8 +192,6 @@ export default function MessagePage({ mode, onNavigate }) {
             <p className="info-warning">誹謗中傷などのメッセージは放映できません。</p>
           </section>
         </div>
-
-        {mode === 'customize' && <PromotionSection />}
       </main>
 
       <footer className="footer">
