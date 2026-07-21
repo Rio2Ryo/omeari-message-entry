@@ -26,6 +26,17 @@ describe('StoreShowcase', () => {
     expect(html).toContain('商品写真')
   })
 
+  it('renders products in a horizontal swipe rail with a visible cue', () => {
+    const store = getStoreBySlug('shachimonaka')
+    const html = renderToStaticMarkup(<StoreShowcase store={store} />)
+    // the rail itself is the scroll container, labeled for assistive tech
+    expect(html).toMatch(
+      /<ul[^>]*class="[^"]*store-products-rail[^"]*"[^>]*aria-label="おすすめ商品の一覧（横にスクロールできます）"/,
+    )
+    // visible cue telling phone users the cards swipe sideways
+    expect(html).toContain('横にスワイプして商品を見る')
+  })
+
   it('shows no sample/fictional notice for the real store', () => {
     const store = getStoreBySlug('shachimonaka')
     const html = renderToStaticMarkup(<StoreShowcase store={store} />)

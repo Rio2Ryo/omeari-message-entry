@@ -31,7 +31,13 @@ export default function StoreShowcase({ store }) {
       <h3 className="store-products-title">
         <span className="title-tag title-tag-alt">PICK UP</span>おすすめ商品
       </h3>
-      <ul className="store-products">
+      <p className="store-products-swipe-hint" aria-hidden="true">
+        横にスワイプして商品を見る
+      </p>
+      <ul
+        className="store-products store-products-rail"
+        aria-label="おすすめ商品の一覧（横にスクロールできます）"
+      >
         {store.products.map((product) => (
           <li key={product.name} className="store-product">
             {product.image ? (

@@ -236,17 +236,40 @@ img {
   font-weight: 400;
 }
 
+.store-products-swipe-hint {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: #9a938c;
+}
+
+/* horizontal swipe rail — scrolling stays inside the ul, never the page */
 .store-products {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
+  padding: 0 0 10px;
+  display: flex;
   gap: 14px;
-  /* min() keeps cards from forcing horizontal overflow on narrow phones */
-  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink-soft) transparent;
+}
+
+.store-products::-webkit-scrollbar {
+  height: 6px;
+}
+
+.store-products::-webkit-scrollbar-thumb {
+  background: var(--pink-soft);
+  border-radius: 999px;
 }
 
 .store-product {
+  /* fixed card width, narrower than a phone screen so the next card peeks in */
+  flex: 0 0 clamp(200px, 66vw, 240px);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   gap: 10px;
