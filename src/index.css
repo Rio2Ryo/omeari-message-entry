@@ -29,6 +29,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 500;
@@ -49,8 +50,10 @@ img {
   display: block;
 }
 
+/* one tall centered column — the page reads top-to-bottom like manga chapters
+   on every viewport, so keep it phone-width even on desktop */
 .page {
-  max-width: 1080px;
+  max-width: 700px;
   margin: 0 auto;
   padding: 24px 20px 48px;
 }
@@ -93,6 +96,21 @@ img {
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: 0.02em;
+  text-wrap: balance;
+  line-break: strict;
+}
+
+/* alternate tiny tilts so each section reads as its own comic panel */
+.editor-panel {
+  transform: rotate(-0.4deg);
+}
+
+.preview-panel {
+  transform: rotate(0.4deg);
+}
+
+.info-panel {
+  transform: rotate(-0.3deg);
 }
 
 .title-tag {
@@ -111,25 +129,33 @@ img {
 
 /* ---------- hero ---------- */
 
+/* logo + badge on the first row, titles spanning below (mobile-first stack) */
 .hero {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 28px;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 14px 16px;
+  margin-bottom: 34px;
 }
 
 .hero-logo {
+  grid-column: 1;
+  align-self: center;
+  justify-self: start;
   padding: 14px;
   width: 150px;
   transform: rotate(-2deg);
+}
+
+.hero-titles {
+  grid-column: 1 / -1;
 }
 
 .hero-title {
   margin: 0 0 10px;
   font-family: var(--font-pop);
   font-weight: 400;
-  font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+  font-size: clamp(1.8rem, 6.5vw, 2.6rem);
   line-height: 1.25;
   text-shadow:
     2px 2px 0 #fff,
@@ -150,11 +176,14 @@ img {
 }
 
 .hero-badge {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
   margin: 0;
   display: grid;
   place-content: center;
-  width: 110px;
-  height: 110px;
+  width: 104px;
+  height: 104px;
   font-family: var(--font-pop);
   font-size: 0.95rem;
   line-height: 1.3;
@@ -171,14 +200,13 @@ img {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
 }
 
 .preview-col {
   display: grid;
-  gap: 24px;
+  gap: 34px;
 }
 
 /* ---------- editor ---------- */
@@ -438,6 +466,7 @@ img {
 }
 
 .btn-big {
+  width: 100%;
   font-size: 1.1rem;
   padding: 14px 30px;
 }
@@ -720,7 +749,7 @@ img {
 /* ---------- footer ---------- */
 
 .footer {
-  margin-top: 36px;
+  margin-top: 44px;
   text-align: center;
   font-family: var(--font-pop);
   font-size: 0.8rem;
@@ -728,20 +757,6 @@ img {
 }
 
 /* ---------- responsive ---------- */
-
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    grid-template-columns: auto 1fr;
-  }
-
-  .hero-badge {
-    display: none;
-  }
-}
 
 @media (max-width: 560px) {
   .page {
@@ -752,14 +767,38 @@ img {
     padding: 18px 14px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 14px;
+  /* chapter tag on its own line so titles never orphan mid-word */
+  .panel-title .title-tag {
+    display: table;
+    margin: 0 0 6px;
   }
 
   .hero-logo {
     width: 120px;
+  }
+
+  .hero-badge {
+    width: 92px;
+    height: 92px;
+    font-size: 0.85rem;
+  }
+
+  .btn-row {
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px 22px;
+  }
+
+  .info-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .info-item dt {
+    justify-self: start;
   }
 
   .row-cells {
