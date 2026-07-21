@@ -1,0 +1,36 @@
+/* ============================================
+   生成りの和紙を思わせる背景
+   ============================================ */
+.bg-washi {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 12%, rgba(168, 133, 62, 0.05) 0 160px, transparent 200px),
+        radial-gradient(circle at 88% 78%, rgba(168, 133, 62, 0.05) 0 200px, transparent 240px),
+        linear-gradient(180deg, #faf6ec 0%, var(--color-cream) 45%, #f3edde 100%);
+    overflow: hidden;
+}
+
+/* かすかな漉き目（横縞）と麻の葉調の点描 */
+.bg-washi::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(0deg, transparent 0 96%, rgba(168, 133, 62, 0.035) 96% 100%),
+        radial-gradient(circle at 50% 50%, rgba(28, 36, 51, 0.025) 0 1px, transparent 1.5px);
+    background-size: 100% 44px, 28px 28px;
+}
+
+/* 上端の金の帯 */
+.bg-washi::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-gold-dark), #c9a45c 35%, var(--color-gold-dark) 70%, #b8934a);
+}

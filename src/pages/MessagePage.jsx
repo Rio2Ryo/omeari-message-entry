@@ -1,4 +1,7 @@
 import { useState } from 'react'
+// メッセージ入力ページ専用のグローバル CSS。App が遅延読み込みするため、
+// 鯱もなかページ表示時にはこのスタイルは読み込まれない。
+import '../index.css'
 import MessageBoard from '../components/MessageBoard.jsx'
 import VisionPreview from '../components/VisionPreview.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
